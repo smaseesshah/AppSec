@@ -1,0 +1,33 @@
+﻿# Projects Index
+
+## 1. Secure Code Review Lab
+
+**Repo:** Add link here  
+**Focus:** SQL injection, XSS, broken access control, hardcoded secrets, insecure file upload  
+**Status:** In Progress  
+**Report:** Add link here
+
+## 2. Advanced API Security Lab
+
+**Repo:** Add link here  
+**Focus:** BOLA, JWT, mass assignment, rate limiting, insecure password reset  
+**Status:** Planned  
+**Report:** Add link here
+
+## 3. DevSecOps Security Pipeline
+
+**Repo:** Add link here  
+**Focus:** SAST, DAST, secrets scanning, dependency scanning, container scanning  
+**Status:** Planned
+
+## 4. Cloud Attack Path Lab
+
+**Repo:** Add link here  
+**Focus:** AWS IAM, S3, EC2 metadata, CloudTrail, least privilege  
+**Status:** Planned
+
+## 5. AI-Aware AppSec Platform FYP
+
+**Repo:** Add link here  
+**Focus:** API security + LLM-agent security + report generation  
+**Status:** Planned
