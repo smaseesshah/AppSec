@@ -1,6 +1,7 @@
 ﻿# 90-Day AppSec/Product Security Roadmap
 
 ## Goal
+
 Become a stronger junior AppSec/Product Security candidate with proof in API Security, Secure Code Review, DevSecOps, Cloud Security, and AI Security.
 
 ## Main Outcomes
@@ -10,21 +11,20 @@ Become a stronger junior AppSec/Product Security candidate with proof in API Sec
 - 4 security reports
 - 12 LinkedIn posts
 - FYP proposal and prototype
-- English speaking/writing practice
 
-## Weekly Plan
+## Progress
 
-| Week | Focus |
-|---:|---|
-| 1 | AppSec foundation |
-| 2 | Secure code review lab |
-| 3 | IBM AppSec completion and report |
-| 4 | API Security lab |
-| 5 | API Security report |
-| 6 | DevSecOps pipeline |
-| 7 | AWS security basics |
-| 8 | Cloud attack paths |
-| 9 | AI Security and FYP lock |
-| 10 | Vulnerable AI agent |
-| 11 | Scanner engine prototype |
-| 12 | Portfolio packaging |
+| Week | Focus                            | Status      |
+| ---- | -------------------------------- | ----------- |
+| 1    | AppSec foundation                | Completed   |
+| 2    | Secure code review lab           | In Progress |
+| 3    | IBM AppSec completion and report | Planned     |
+| 4    | API Security lab                 | Planned     |
+| 5    | API Security report              | Planned     |
+| 6    | DevSecOps pipeline               | Planned     |
+| 7    | AWS security basics              | Planned     |
+| 8    | Cloud attack paths               | Planned     |
+| 9    | AI Security and FYP lock         | Planned     |
+| 10   | Vulnerable AI agent              | Planned     |
+| 11   | Scanner engine prototype         | Planned     |
+| 12   | Portfolio packaging              | Planned     |

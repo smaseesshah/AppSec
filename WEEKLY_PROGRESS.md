@@ -4,30 +4,24 @@
 
 ### Completed
 
-- [ ] IBM AppSec Module 1
-- [ ] 6 PortSwigger labs
-- [ ] LinkedIn headline updated
-- [ ] GitHub bio updated
-- [ ] One vulnerability finding written
-- [ ] One LinkedIn post published
+- [x] IBM AppSec Module 1
+- [x] 6 PortSwigger labs
+- [x] LinkedIn headline updated
+- [x] GitHub bio updated
+- [x] One vulnerability finding written
+- [x] One LinkedIn post published
 
 ### Labs Completed
 
 | Lab | Topic | Date | Notes |
-|---|---|---|---|
-|  |  |  |  |
+| --- | ----- | ---- | ----- |
+|     |       |      |       |
 
 ### GitHub Work
 
 - Repo created:
 - Files added:
 - Commits:
-
-### English Practice
-
-- Speaking topic:
-- Recording completed:
-- Writing completed:
 
 ### Reflection
 
