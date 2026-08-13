@@ -17,8 +17,8 @@ Become a stronger junior AppSec/Product Security candidate with proof in API Sec
 | Week | Focus                            | Status      |
 | ---- | -------------------------------- | ----------- |
 | 1    | AppSec foundation                | Completed   |
-| 2    | Secure code review lab           | In Progress |
-| 3    | IBM AppSec completion and report | Planned     |
+| 2    | Secure code review lab           | Completed |
+| 3    | IBM AppSec completion and report | In Progress     |
 | 4    | API Security lab                 | Planned     |
 | 5    | API Security report              | Planned     |
 | 6    | DevSecOps pipeline               | Planned     |

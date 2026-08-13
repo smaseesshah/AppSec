@@ -2,182 +2,158 @@
 
 ## Study Focus
 
-Study these three topics only this week:
+This week I continued the Week 1 topics and added two new vulnerability areas.
 
-- Injection
-- Broken Access Control
-- Authentication Failures
+- A05:2025 – Injection
+- A01:2025 – Broken Access Control
+- A07:2025 – Authentication Failures
+- A05:2025 – Injection (XSS)
+- A06:2025 – Insecure Design (File Upload)
 
-Do not try to study all OWASP deeply this week.
-
----
-
-## Purpose
-
-The OWASP Top 10 helps developers and security teams understand common web application security risks.
-
-It is useful for:
-- Learning common web vulnerabilities
-- Improving secure coding
-- Prioritizing security testing
-- Building safer applications
+OWASP Top 10:2025 is the current released version. 
 
 ---
 
 # Risks I Studied This Week
 
-## 1. Injection
+## 1. A05:2025 – Injection
 
 Injection happens when untrusted input is interpreted as a command or query.
 
-Common example:
-- SQL Injection
+### New Week 2 Learning
 
-Main cause:
-- User input is placed directly into a query or command.
+- SQL Injection can use `UNION` attacks.
+- Attackers can determine column counts with `NULL`.
+- SQL Injection can reveal database version information.
+- Database metadata can be enumerated.
+- Excessive database privileges increase the impact.
 
-Example vulnerable idea:
+### Secure Fix
 
-```sql
-SELECT * FROM products WHERE category = 'USER_INPUT' AND released = 1;
-```
-
-Example attack idea:
-
-```sql
-' OR 1=1--
-```
-
-Impact:
-- Bypass login
-- Read hidden data
-- Modify data
-- Delete data
-- Access admin accounts
-
-What I learned:
-- Never trust user input.
-- User input must be treated as data, not executable code.
-- SQL logic can be manipulated using boolean logic and comments.
-
-Secure fix:
 - Use parameterized queries / prepared statements.
 - Validate input.
-- Avoid dynamic query construction.
-- Use least-privilege database users.
-- Do not expose detailed database errors.
-
-Secure Python example:
-
-```python
-query = "SELECT * FROM products WHERE category = ? AND released = 1"
-cursor.execute(query, (category,))
-```
+- Use least-privilege database accounts.
 
 ---
 
-## 2. Broken Access Control
+## 2. A01:2025 – Broken Access Control
 
 Broken Access Control happens when users can access actions or data they should not be allowed to access.
 
-Common examples:
-- Accessing an admin panel without being admin
-- Changing another user's data
-- Visiting hidden admin URLs directly
-- Bypassing role checks
-- Insecure direct object references
+### New Week 2 Learning
 
-Main cause:
-- The server does not properly check permissions.
+- Admin panels must enforce authorization server-side.
+- Hidden or unpredictable URLs are not security.
+- Client-controlled role cookies must not determine privileges.
+- Mass assignment can allow privilege escalation.
+- Only explicitly allowed profile fields should be updated.
 
-Important lesson:
-- Hiding a URL is not security.
-- Sensitive endpoints must require authentication and authorization.
-- Client-side JavaScript should not reveal sensitive admin routes to unauthorized users.
+### Secure Fix
 
-Example issue:
-- `/administrator-panel` is accessible without proper admin checks.
-- Admin URL is hidden in JavaScript but still reachable by attackers.
-
-Impact:
-- Unauthorized admin access
-- User deletion
-- Data exposure
-- Privilege abuse
-
-Secure fix:
-- Enforce server-side authorization checks.
-- Use strong RBAC.
-- Require authentication for sensitive endpoints.
+- Use server-side authorization.
+- Use RBAC.
 - Deny access by default.
-- Do not rely on hidden or unpredictable URLs.
-- Only expose admin routes/features to verified admin users.
-- Log and monitor access-control failures.
+- Allowlist user-editable fields.
 
 ---
 
-## 3. Authentication Failures
+## 3. A07:2025 – Authentication Failures
 
-Authentication Failures happen when login or identity verification is weak or incorrectly implemented.
+Authentication Failures happen when login, MFA, or session verification is weak or incorrectly implemented.
 
-Common examples:
-- Username enumeration
-- Weak password policy
-- No rate limiting
-- Brute-force login attacks
-- Missing MFA
-- Different error messages for valid and invalid users
+### New Week 2 Learning
 
-Example issue:
-- Invalid username returns: `Incorrect username`
-- Valid username with wrong password returns: `Incorrect password`
+- Username enumeration can happen through tiny response differences.
+- MFA can be bypassed when the server does not verify the completed 2FA state.
+- Protected pages must require completed authentication steps.
 
-Why this is dangerous:
-- Attackers can discover valid usernames.
-- After finding a valid username, attackers can brute-force passwords.
+### Secure Fix
 
-Impact:
-- Account takeover
-- Credential stuffing
-- Brute-force success
-- Unauthorized access
-
-Secure fix:
-- Use the same generic error for all failed logins.
-- Example: `Invalid username or password`
-- Add rate limiting.
-- Add account lockout or temporary delays.
-- Add CAPTCHA after failed attempts.
-- Enforce MFA.
-- Use strong password policy.
-- Monitor suspicious login attempts.
-- Do not reveal whether username or password was wrong.
+- Use uniform login responses.
+- Rate-limit failed attempts.
+- Enforce MFA server-side.
+- Maintain secure authentication/session state.
 
 ---
 
-## Quick Comparison
+## 4. A05:2025 – Injection (XSS)
 
-| Risk | Main Problem | Secure Fix |
-|---|---|---|
-| Injection | User input becomes executable code | Parameterized queries |
-| Broken Access Control | User can access forbidden actions/data | Server-side authorization |
-| Authentication Failures | Weak login/identity checks | Generic errors, rate limiting, MFA |
+Cross-Site Scripting (XSS) is included under Injection in OWASP Top 10:2025.
+
+### Types Studied
+
+- Reflected XSS
+- Stored XSS
+
+### Main Cause
+
+Untrusted input is rendered as executable HTML/JavaScript.
+
+### Example
+
+```javascript
+element.innerHTML = userInput;
+```
+
+### Secure Fix
+
+```javascript
+element.textContent = userInput;
+```
+
+- Use contextual output encoding.
+- Treat user input as data.
+- Avoid unsafe HTML rendering.
 
 ---
 
-## Week 1 Review Checklist
+## 5. A06:2025 – Insecure Design (File Upload)
 
-- [ ] Understand SQL Injection basics
-- [ ] Know why parameterized queries are important
-- [ ] Understand Broken Access Control
-- [ ] Know why hiding URLs is not security
-- [ ] Understand Authentication Failures
-- [ ] Know username enumeration basics
-- [ ] Know common secure fixes
-- [ ] Review only these three OWASP topics this week
+The Week 2 file-upload lab involved an upload function that accepted an executable file and stored it in a web-accessible location.
+
+OWASP Top 10:2025 maps CWE-434, Unrestricted Upload of File with Dangerous Type, to A06:2025 Insecure Design. 
+
+### Main Risk
+
+- Executable uploads can lead to Remote Code Execution.
+- Web-accessible upload directories increase the risk.
+
+### Secure Fix
+
+- Allowlist safe file types.
+- Validate files server-side.
+- Store uploads outside the web root.
+- Disable script execution in upload directories.
+- Generate random filenames.
+
+---
+
+# Quick Comparison
+
+| OWASP | Risk | Main Problem | Secure Fix |
+|---|---|---|---|
+| A01 | Broken Access Control | Unauthorized access | Server-side authorization |
+| A05 | Injection | Input becomes executable | Parameterized queries / safe output handling |
+| A06 | Insecure Design | Unsafe file-upload design | Safe upload/storage controls |
+| A07 | Authentication Failures | Weak login/MFA controls | Generic errors, rate limiting, MFA |
+
+---
+
+# Week 2 Review Checklist
+
+- [ ] Understand SQL Injection UNION attacks
+- [ ] Understand database enumeration
+- [ ] Understand authorization failures
+- [ ] Understand mass assignment
+- [ ] Understand username enumeration
+- [ ] Understand 2FA bypass through incomplete state checks
+- [ ] Understand reflected XSS
+- [ ] Understand stored XSS
+- [ ] Understand dangerous file uploads
+- [ ] Know the main secure fixes
 
 ---
 
 ## One-Line Summary
 
-OWASP Top 10 helps me focus on common real-world web risks; this week I studied Injection, Broken Access Control, and Authentication Failures.
+Week 2 expanded my knowledge of A05 Injection, A01 Broken Access Control, and A07 Authentication Failures, and added XSS and File Upload security concepts.

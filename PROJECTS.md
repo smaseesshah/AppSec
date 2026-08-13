@@ -2,10 +2,13 @@
 
 ## 1. Secure Code Review Lab
 
-**Repo:** Add link here  
-**Focus:** SQL injection, XSS, broken access control, hardcoded secrets, insecure file upload  
-**Status:** In Progress  
-**Report:** Add link here
+**Repo:** [Github Link ](https://github.com/smaseesshah/Secure-Code-Review-PROJECT) 
+
+**Focus:** SQL injection, XSS, broken access control, hardcoded secrets, Week Hashed Passwords
+
+**Status:** Completed  
+
+**Report:** [Report Link](./Reports/Secure-Code-Review/report-2.md)
 
 ## 2. Advanced API Security Lab
 
