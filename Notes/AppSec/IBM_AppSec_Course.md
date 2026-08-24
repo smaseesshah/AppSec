@@ -625,6 +625,173 @@ Developers must proactively defend against common web vulnerabilities—like inj
 
 <br>
 
+# Module 4 Notes:
+
+## Core Idea
+
+Creating secure software requires not only secure coding practices but also a deeply secure development environment and strict management of all third-party dependencies.
+
+---
+
+## 1. Secure Development Environments
+
+* A secure development environment is an ongoing process of securing the network, compute resources, and storage devices both on-premise and in the cloud.
+
+
+* **The Risk:** If production systems are secure but the development environment is a free-for-all, attackers can compromise development machines to embed malicious code or steal intellectual property (like encryption keys).
+
+
+* **Containers:** Developing in Docker containers provides an isolated, known environment. The containers are on a separate isolated network from the development computer, and all ports are closed to the outside by default.
+
+
+
+### Best Practices for the Environment
+
+* Secure the internet connection by closing unneeded ports and setting up strict firewalls.
+
+
+* Implement multifactor authentication to protect against identity theft and prevent attackers from leveraging developer permissions.
+
+
+* Monitor developer environments and track all commits and changes, but ensure developers still have the access needed to avoid them creating insecure "workarounds".
+
+
+* Use pre-commit hooks to ensure developers aren't checking sensitive data (like credentials) into code repositories.
+
+
+
+---
+
+## 2. Managing Dependencies
+
+* A dependency is reusable code found in a library package or module that your code makes calls to, allowing you to add functionality without writing it from scratch.
+
+
+* **Risks:** Downloading code from the internet can expose software to vulnerabilities or licensing challenges.
+
+
+* **Indirect Dependencies:** A dependency that relies on another dependency is an indirect dependency. Code problems within indirect dependencies can impact your code, so you must use a dependency manager to inspect all direct and indirect dependencies.
+
+
+
+### Vetting Dependencies
+
+Before implementation, thoroughly vet dependencies by checking:
+
+* **Design & Quality:** Check the API design and code quality for undesired behavior.
+
+
+* **Maintenance & Usage:** Review the commit history for bug fixes and avoid using dependencies that haven't been updated for over a year.
+
+
+* **Security:** Look for weaknesses that allow malicious input.
+
+
+
+---
+
+## 3. General Code Practices
+
+* Code practices are part of the software development process designed to mitigate vulnerabilities and attacks. Implementing them early in development is cost-effective because correcting insecure code later is expensive.
+
+
+* **General Practices:** Establish secure coding standards, use tested and approved managed code, and build reusable object libraries for efficiency and risk reduction.
+
+
+
+### Input Validation & Scrubbing
+
+* **Server-Side Validation:** Always validate on the server side to check that the input provided is what you expect.
+
+
+* **What to Check:** Check data types, ranges, lengths, and allow characters against a "white" list. Reject data that isn't the right type.
+
+
+* **Scrubbing:** Remove malicious characters (e.g., `< > " ' % ( ) & + \`) that an attacker can use to make your application do something it wasn’t intended to do.
+
+
+
+### Output Encoding & Error Handling
+
+* **Output Encoding:** Translate input code to safe output code, encoding all characters unless any are unsafe for the interpreter. Sanitize all output of untrusted queries such as SQL, XML, and LDAP.
+
+
+* **Error Handling:** Improper error handling provides attackers with valuable clues about potential flaws. Provide meaningful error messages to users and diagnostic information for troubleshooting, but provide no useful information to an attacker. Use custom error pages and generic messages.
+
+
+
+---
+
+## 4. CodeQL (GitHub Security Tool)
+
+* CodeQL is a tool in GitHub that acts as a solution for security analysis by treating the repository code as data.
+
+
+* When you add, push, and commit code, CodeQL runs queries on the database (the code itself) and displays the results as code scanning alerts.
+
+
+
+### Supported Languages
+
+CodeQL supports various compiled and interpreted languages, including:
+
+* C, C++, C#
+* Java and Kotlin
+* Go
+* Ruby
+* Python
+* JS/TS
+* Swift
+
+### Configuration
+
+* **Default Mode:** Automatically finds the best configuration based on the detected language and runs a set of default queries.
+
+
+* **Advanced Mode:** Allows you to manually create a YAML file to include more relevant, customized security checks.
+
+
+* Once enabled, CodeQL runs whenever code is pushed or pulled, and it also runs a routine check on a weekly basis.
+
+
+
+---
+
+## Quick Review Checklist
+
+* [ ] Understand why the development environment itself must be secured
+
+
+* [ ] Recognize the benefits of using Docker for isolated development
+
+
+* [ ] Know how to vet direct and indirect dependencies
+
+
+* [ ] Understand server-side input validation and whitelisting
+
+
+* [ ] Explain why generic error messages are safer than detailed ones
+
+
+* [ ] Know how CodeQL treats code as data to run security queries
+
+
+* [ ] Understand the difference between Default and Advanced CodeQL setup
+
+
+
+---
+
+## One-Line Summary
+
+Develop on hardened, isolated environments, vet all third-party dependencies, strictly validate input data, and use tools like CodeQL to continuously scan code for vulnerabilities.
+
+---
+
+<br>
+
+
 # Tools Used In This Couse
 - Owasp Zap (server + application)
 - SonarQube
@@ -639,3 +806,7 @@ Developers must proactively defend against common web vulnerabilities—like inj
 - Bandit
 - he javascript library for xss prevention
 - Vault by hashicorps for secret management with hvax Python Library
+- Flask-Talisman
+- Flask-Cors
+- CodeQL
+- pass with gpg

@@ -6,7 +6,7 @@ This repository is my central AppSec learning and proof-of-work space. I use it 
 
 ## Links
 
-* Portfolio: https://smaseesshah.pages.dev
+* Portfolio: https://smaseesshah.me
 * GitHub: https://github.com/smaseesshah
 * LinkedIn: https://www.linkedin.com/in/smaseesshah/
 * X/Twitter: https://x.com/asees_shah
@@ -24,7 +24,7 @@ This repository is my central AppSec learning and proof-of-work space. I use it 
 
 ## Current Status
 
-I have completed Week 2 of my 90-day Application Security roadmap.
+I have completed Week 3 of my 90-day Application Security roadmap.
 
 
 ## Featured Projects

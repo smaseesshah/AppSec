@@ -242,3 +242,125 @@ app.post('/user/update', async (req, res) => {
 
 Implement explicit field allowlisting during data binding operations so that users can only modify designated profile parameters (e.g., `email`), preventing modification of security-critical attributes like `roleid`.
 
+
+
+## Lab#5: URL-based access control can be circumvented (Level: PRACTITIONER)
+
+### Description of Lab:
+
+This website has an unauthenticated admin panel at `/admin`, but a front-end system has been configured to block external access to that path. However, the back-end application is built on a framework that supports the `X-Original-URL` header.
+
+To solve the lab, access the admin panel and delete the user `carlos`.
+
+### What I did Payload/technique:
+
+This was a straightforward lab demonstrating how front-end access controls can be bypassed. Based on the lab description, the back-end framework processes the custom HTTP header `X-Original-URL`, which instructs the server to discard the actual request path and serve the path specified in the header instead. 
+
+First, I bypassed the front-end restriction by sending a `GET /` request while including the header `X-Original-URL: /admin`. The front-end proxy allowed `/` through, but the back-end served `/admin`, granting me access to the admin panel. 
+
+Next, I needed to delete the user `carlos` via the endpoint `/admin/deleteUser?username=carlos`. When I tried putting the full path and query string into the custom header (`X-Original-URL: /admin/deleteUser?username=carlos`), the application returned a "missing parameter" error. This indicated that the back-end framework was only extracting the file path from the header, completely ignoring the query string. To solve this, I appended the target parameter to the actual request line (`GET /?username=carlos HTTP/1.1`) and placed only the endpoint path in the custom header (`X-Original-URL: /admin/deleteUser`). The backend combined the smuggled path with the parsed parameter, successfully executing the action and deleting the user.
+
+### What I learned:
+
+I learned that relying solely on front-end systems (like WAFs, load balancers, or reverse proxies) for access control is dangerous if there is a discrepancy in how the front-end and back-end interpret the HTTP request. 
+
+Support for HTTP override headers like `X-Original-URL` or `X-Rewrite-URL` on the back-end allows attackers to route restricted requests past the front-end filters. This emphasizes the importance of defense-in-depth: access control checks must be enforced strictly on the back-end application itself, not just at the network perimeter.
+
+### Secure fix:
+
+**Vulnerable Code:**
+
+```javascript
+// A back-end middleware that blindly trusts HTTP override headers
+app.use((req, res, next) => {
+    // VULNERABILITY: Overriding the request URL based on an attacker-controlled header
+    if (req.headers['x-original-url']) {
+        req.url = req.headers['x-original-url']; 
+    }
+    next();
+});
+
+// Front-end blocked /admin, but back-end executes it without further authorization
+app.get('/admin/deleteUser', (req, res) => {
+    deleteUser(req.query.username);
+    res.send("User deleted");
+});
+
+```
+
+**Secure Code:**
+
+```javascript
+// Removed the URL-override middleware completely.
+
+// SECURE: Enforcing access control directly on the back-end endpoint
+app.get('/admin/deleteUser', authenticate, requireRole('admin'), (req, res) => {
+    deleteUser(req.query.username);
+    res.send("User deleted");
+});
+
+```
+
+**Explanation:**
+The application must not allow client-supplied HTTP headers (like `X-Original-URL` or `X-Rewrite-URL`) to override the request routing, as this easily bypasses path-based proxy rules. Furthermore, the back-end must never assume a request is safe simply because it reached the server. Strict Role-Based Access Control (RBAC) must be applied programmatically on every sensitive back-end endpoint to verify the user's actual session privileges before executing an action.
+
+
+## Lab#6: User ID controlled by request parameter (Level: APPRENTICE)
+
+
+### Description of Lab:
+
+This lab has a horizontal privilege escalation vulnerability on the user account page.
+
+To solve the lab, obtain the API key for the user `carlos` and submit it as the solution.
+You can log in to your own account using the following credentials: `wiener:peter`
+
+### What I did Payload/technique:
+
+This was a simple Insecure Direct Object Reference (IDOR) lab resulting in horizontal privilege escalation. I first logged into my own account using the provided credentials (`wiener:peter`). Once logged in, I navigated to my account page and noticed that the URL used a predictable parameter to fetch my profile: `/my-account?id=wiener`.
+
+To escalate my privileges and view another user's data, I simply modified the URL parameter in the browser, changing `id=wiener` to `id=carlos`. The server failed to verify if the currently authenticated session was authorized to view Carlos's profile. As a result, the application rendered Carlos's account page, allowing me to retrieve his API key and solve the lab.
+
+### What I learned:
+
+Horizontal privilege escalation occurs when an application relies entirely on user-supplied input (like a URL parameter or form field) to fetch database records, without checking if the active session actually belongs to that user.
+
+Just because a user is authenticated does not mean they should have blanket access to every object in the database. Every time an object is requested directly by an identifier (IDOR), the server must validate authorization.
+
+### Secure fix:
+
+**Vulnerable Code:**
+
+```javascript
+app.get('/my-account', async (req, res) => {
+    // VULNERABILITY: Fetching the user profile based purely on the URL query parameter
+    const requestedUserId = req.query.id; 
+    
+    // Missing check to see if req.session.userId === requestedUserId
+    const userProfile = await db.users.find({ username: requestedUserId });
+    
+    res.render('account', { profile: userProfile });
+});
+
+```
+
+**Secure Code:**
+
+```javascript
+app.get('/my-account', async (req, res) => {
+    // SECURE: Fetch the user profile using the authenticated session ID, ignoring URL parameters entirely
+    const authenticatedUserId = req.session.username;
+    
+    if (!authenticatedUserId) {
+        return res.status(401).send("Please log in");
+    }
+
+    const userProfile = await db.users.find({ username: authenticatedUserId });
+    
+    res.render('account', { profile: userProfile });
+});
+
+```
+
+**Explanation:**
+To prevent Insecure Direct Object Reference (IDOR) on profile pages, the application should not rely on client-controllable parameters (like `?id=`) to identify who is making the request. Instead, the backend should extract the user's identity securely from the server-side session object (`req.session.username`). If passing an ID is absolutely necessary (e.g., viewing public profiles), the server must implement an explicit access control check to ensure the logged-in user has the rights to view the requested data (e.g., hiding the API key if `req.session.username !== req.query.id`).
